@@ -1,8 +1,11 @@
 [phases.setup]
-nixPkgs = ["rustc", "cargo"]
+nixPkgs = ["rustup", "gcc"]
 
 [phases.build]
-cmds = ["cargo build --release"]
+cmds = [
+  "rustup default stable",
+  "cargo build --release"
+]
 
 [start]
 cmd = "./target/release/flowstate-dashboard"
